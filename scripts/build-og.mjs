@@ -30,7 +30,7 @@ const fg = `
   <text x="130" y="92" font-family="Impact, Arial, sans-serif" font-size="44" fill="#F4EFE6" letter-spacing="2">G17 · ДОСТАВКА ИЗ КИТАЯ</text>
   <text font-family="Impact, 'Arial Narrow', Arial, sans-serif" font-size="78" fill="#F4EFE6">
     <tspan x="44" y="492">ДОСТАВКА ИЗ КИТАЯ</tspan>
-    <tspan x="44" y="572">ОТ 1 $/КГ ЗА 15 ДНЕЙ</tspan>
+    <tspan x="44" y="572">ОТ 1 $/КГ</tspan>
   </text>
   <rect x="44" y="594" width="560" height="3" fill="#C9A227"/>
 </svg>`;
