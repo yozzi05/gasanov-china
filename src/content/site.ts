@@ -222,7 +222,7 @@ export const site = {
     // ссылка на разработчика сайта - самая нижняя строка подвала
     developer: {
       label: "Разработка сайта",
-      telegram: { label: "Telegram @yusifkass", href: "https://t.me/yusifkass" },
+      telegram: { label: "Telegram @yusifkas", href: "https://t.me/yusifkas" },
       site: { label: "kaspace.pro", href: "https://kaspace.pro" },
     },
   },
