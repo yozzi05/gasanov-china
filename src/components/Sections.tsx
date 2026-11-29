@@ -390,12 +390,25 @@ export function Footer() {
         </div>
         <p className="footer__dev">
           {footer.developer.label}:{" "}
-          <a href={footer.developer.telegram.href} target="_blank" rel="noopener noreferrer">
-            {footer.developer.telegram.label}
+          <a
+            href={footer.developer.site.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer__dev-site"
+          >
+            {/* логотип разработчика (kaspace) - его фирменные цвета, как на kaspace.pro */}
+            <svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true" focusable="false">
+              <rect width="64" height="64" rx="15" fill="#F0EEE8" />
+              <g transform="translate(-13.4 -13.4) scale(0.0818)">
+                <path fill="#0A1122" d="M304 330H403V615L549 436H654L549 558L663 739H551L486 630L393 739H304Z" />
+                <rect fill="#1E86EA" x="699" y="393" width="108" height="383" />
+              </g>
+            </svg>
+            {footer.developer.site.label}
           </a>{" "}
           ·{" "}
-          <a href={footer.developer.site.href} target="_blank" rel="noopener noreferrer">
-            {footer.developer.site.label}
+          <a href={footer.developer.telegram.href} target="_blank" rel="noopener noreferrer">
+            {footer.developer.telegram.label}
           </a>
         </p>
       </div>
