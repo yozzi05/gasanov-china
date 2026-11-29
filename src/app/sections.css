@@ -1411,6 +1411,15 @@ html[data-motion="on"] .waybill[data-reveal] {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.footer__dev .footer__dev-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: middle;
+}
+.footer__dev-site svg {
+  flex: none;
+}
 /* Разработчик сайта - отдельная строка под нижней полосой подвала */
 .footer__dev {
   margin-top: 4px;
