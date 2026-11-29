@@ -11,6 +11,7 @@ import {
   buildRequestText,
   calcTariff,
   commaDecimal,
+  EMPTY_DENSITY_MESSAGE,
   fmtInt,
   fmtRate,
   getCategory,
@@ -43,10 +44,14 @@ export function Calculator() {
   // значения помощника; places не null, пока объём в поле посчитан помощником
   const [helper, setHelper] = useState<VolumeHelperState>(VOLUME_HELPER_EMPTY);
   const [places, setPlaces] = useState<Places | null>(null);
+  // «Знаю плотность»: вместо объёма вводят плотность, объём = вес / плотность
+  const [mode, setMode] = useState<"volume" | "density">("volume");
+  const [densityIn, setDensityIn] = useState("");
 
   const cat = getCategory(catId);
   const w = parseNum(weight);
-  const v = parseNum(volume);
+  const dIn = parseNum(densityIn);
+  const v = mode === "volume" ? parseNum(volume) : w > 0 && dIn > 0 ? w / dIn : 0;
   const result = calcTariff({ category: catId, weight: w, volume: v });
   const density = result.status === "empty" ? null : result.density;
   const days = `${cat.days[0]}-${cat.days[1]} дней`;
@@ -57,14 +62,16 @@ export function Calculator() {
       : buildRequestText({
           categoryLabel: cat.label,
           weight: w,
-          volume: v,
-          places,
+          // при известной плотности объём в заявку не пишем - он расчётный
+          volume: mode === "volume" ? v : 0,
+          places: mode === "volume" ? places : null,
           result,
         });
 
   const notes: string[] = [];
-  if (result.status === "empty" || result.status === "below-min")
-    notes.push(result.message);
+  if (result.status === "empty")
+    notes.push(mode === "density" ? EMPTY_DENSITY_MESSAGE : result.message);
+  if (result.status === "below-min") notes.push(result.message);
   if (result.status === "individual") notes.push(result.reason);
 
   return (
@@ -106,6 +113,7 @@ export function Calculator() {
           />
         </div>
 
+        {mode === "volume" ? (
         <VolumeHelper
           inputId={`${id}-m3`}
           volume={volume}
@@ -122,6 +130,32 @@ export function Calculator() {
             setPlaces(p);
           }}
         />
+        ) : (
+          <div className="calc__field">
+            <label htmlFor={`${id}-density`}>Плотность, кг/м³</label>
+            <input
+              id={`${id}-density`}
+              inputMode="decimal"
+              autoComplete="off"
+              value={densityIn}
+              onChange={(e) => setDensityIn(e.target.value)}
+              onBlur={() => setDensityIn(commaDecimal(densityIn))}
+            />
+          </div>
+        )}
+        <button
+          type="button"
+          className="calc__mode"
+          onClick={() => {
+            if (mode === "volume") {
+              // подставляем текущую плотность, чтобы расчёт не сбросился
+              if (density !== null) setDensityIn(String(Math.round(density)));
+              setMode("density");
+            } else setMode("volume");
+          }}
+        >
+          {mode === "volume" ? "Знаю плотность" : "Считать по объёму"}
+        </button>
 
         <div className="calc__scale">
           <p className="calc__scale-head">
