@@ -388,6 +388,16 @@ export function Footer() {
           </p>
           <p>{footer.cookies}</p>
         </div>
+        <p className="footer__dev">
+          {footer.developer.label}:{" "}
+          <a href={footer.developer.telegram.href} target="_blank" rel="noopener noreferrer">
+            {footer.developer.telegram.label}
+          </a>{" "}
+          ·{" "}
+          <a href={footer.developer.site.href} target="_blank" rel="noopener noreferrer">
+            {footer.developer.site.label}
+          </a>
+        </p>
       </div>
     </footer>
   );
