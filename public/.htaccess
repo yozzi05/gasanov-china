@@ -10,13 +10,15 @@ AddType image/webp .webp
 AddType text/vtt .vtt
 AddType video/mp4 .mp4
 
-# HTTPS: включить, когда в панели REG.RU для домена выпущен SSL-сертификат
-# (иначе сайт перестанет открываться). Для этого убрать # в четырёх строках ниже.
-# <IfModule mod_rewrite.c>
-#   RewriteEngine On
-#   RewriteCond %{HTTPS} !=on
-#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-# </IfModule>
+# HTTPS: все запросы по http переводятся на https (сертификат Let's Encrypt выпущен
+# в панели REG.RU 29.11.2026 и продлевается автоматически).
+# X-Forwarded-Proto - на случай, если перед Apache стоит nginx хостинга.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
 
 # Сжатие текстовых файлов
 <IfModule mod_deflate.c>
