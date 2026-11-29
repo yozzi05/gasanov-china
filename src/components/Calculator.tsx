@@ -217,7 +217,7 @@ export function Calculator() {
         </dl>
         {result.status === "price" && result.next && (
           <p className="calc__next">
-            От {result.next.from} кг тариф {fmtRate(result.next.rate)} $/кг
+            {result.next.over ? "Свыше" : "От"} {result.next.from} кг тариф {fmtRate(result.next.rate)} $/кг
           </p>
         )}
         {notes.length > 0 && (
