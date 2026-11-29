@@ -35,6 +35,8 @@ export type CalcResult =
     };
 
 export const EMPTY_MESSAGE = "Введите вес и объём, чтобы увидеть цену";
+/** то же, когда вместо объёма вводят плотность («Знаю плотность») */
+export const EMPTY_DENSITY_MESSAGE = "Введите вес и плотность, чтобы увидеть цену";
 export const INDIVIDUAL = "Индивидуальный расчёт";
 export const DENSITY_LOW = "Плотность ниже 100 кг/м³ - лёгкий объёмный груз";
 export const DENSITY_HIGH_SHOES = "Плотность выше 250 кг/м³ для обуви считаем отдельно";
