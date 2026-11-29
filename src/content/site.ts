@@ -7,7 +7,7 @@
 const PHONE_DIGITS = "79298818817"; // УТОЧНИТЬ: номер WhatsApp (сейчас взят со старого сайта)
 
 export const site = {
-  url: "https://gasanov-china.ru",
+  url: "https://g17cargo.ru",
   brand: "G17",
   name: "ГАСАНОВ",
   person: "Заур Гасанов",
