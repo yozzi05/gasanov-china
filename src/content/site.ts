@@ -219,6 +219,12 @@ export const site = {
   footer: {
     policy: { label: "Политика конфиденциальности", href: "/privacy/" },
     cookies: "Сайт использует cookies, чтобы работать корректно.",
+    // ссылка на разработчика сайта - самая нижняя строка подвала
+    developer: {
+      label: "Разработка сайта",
+      telegram: { label: "Telegram @yusifkass", href: "https://t.me/yusifkass" },
+      site: { label: "kaspace.pro", href: "https://kaspace.pro" },
+    },
   },
 } as const;
 
