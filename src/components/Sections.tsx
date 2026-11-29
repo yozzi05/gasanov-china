@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site, whatsappLink } from "@/content/site";
+import { caseAnchor, cases } from "@/content/cases";
 import manifest from "@/content/images.json";
 import { Hanzi, HanziWord } from "./Hanzi";
 import { HanziTitle } from "./HanziTitle";
@@ -10,6 +11,8 @@ import { Pic } from "./Pic";
 import { Seal } from "./Seal";
 import { Calculator } from "./Calculator";
 import { RateValue } from "./Rate";
+import { ReviewsNav } from "./ReviewsNav";
+import { CopyAddress } from "./CopyAddress";
 import { TelegramIcon, WhatsAppIcon } from "./icons";
 
 type ImageName = keyof typeof manifest;
@@ -221,7 +224,7 @@ export function Reviews() {
   return (
     <section className="reviews grain" aria-label="Отзывы">
       <InkEdge color={INK} variant={1} />
-      <div className="wrap">
+      <div className="wrap reviews__head">
         <h2 className="htitle__text" data-reveal>
           {reviews.title.map((l, i) => (
             <span key={i} className="block">
@@ -229,17 +232,51 @@ export function Reviews() {
             </span>
           ))}
         </h2>
+        <ReviewsNav target="[data-reviews-track]" />
       </div>
-      <ul className="reviews__track" tabIndex={0} aria-label="Лента отзывов">
+      <ul className="reviews__track" tabIndex={0} aria-label="Лента отзывов" data-reviews-track>
+        {/* Отзывы из кейсов: цитата или скриншот переписки, открывают окно кейса */}
+        {cases
+          .flatMap((c) => c.reviews.map((r) => ({ c, r })))
+          .map(({ c, r }, i) => {
+            const anchor = caseAnchor(c.id);
+            const label = `Кейс ${c.id} · ${c.title}`;
+            return r.type === "quote" ? (
+              <li key={`${c.id}-${i}`} className="review review--quote" data-reveal style={d(i % 3)}>
+                <blockquote className="review__quote">
+                  <p>«{r.text}»</p>
+                </blockquote>
+                <p className="review__case">{label}</p>
+                <InkButton
+                  href={`#${anchor}`}
+                  variant="outline"
+                  className="review__btn"
+                  data-case-open={anchor}
+                  aria-haspopup="dialog"
+                  aria-label={`${reviews.caseLabel} ${c.id}: ${c.title}`}
+                >
+                  {reviews.caseLabel}
+                </InkButton>
+              </li>
+            ) : (
+              <li key={`${c.id}-${i}`} className="review review--shot" data-reveal style={d(i % 3)}>
+                <a
+                  href={`#${anchor}`}
+                  data-case-open={anchor}
+                  aria-haspopup="dialog"
+                  aria-label={`${reviews.caseLabel} ${c.id}: ${c.title}`}
+                >
+                  <Pic name={r.src as ImageName} alt={r.alt} sizes="(max-width: 767px) 78vw, 340px" />
+                  <span className="review__case review__case--shot">
+                    {label} <span aria-hidden>→</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
         {reviews.items.map((r, i) => (
-          <li key={i} className="review" data-reveal style={d(i)}>
+          <li key={r.image} className="review" data-reveal style={d(i % 3)}>
             <Pic name={r.image as ImageName} alt={r.alt} sizes="(max-width: 767px) 78vw, 340px" />
-          </li>
-        ))}
-        {Array.from({ length: reviews.placeholders }, (_, i) => (
-          <li key={`p${i}`} className="review review--empty" data-reveal style={d(i + 1)}>
-            <Seal className="h-14 w-14 opacity-60" />
-            <p>Скриншот переписки появится здесь</p>
           </li>
         ))}
         <li className="review review--more" data-reveal style={d(3)}>
@@ -315,10 +352,23 @@ export function Footer() {
               <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
             </p>
           </div>
-          <div>
-            <h3>Где мы</h3>
-            <p>Офис - {contacts.office}</p>
-            <p>Склад - {contacts.warehouse}</p>
+          <div className="footer__places">
+            <div>
+              <h3>{contacts.warehouse.label}</h3>
+              <p>{contacts.warehouse.addressRu}</p>
+              <p id="warehouse-zh" className="footer__zh" lang="zh-CN">
+                {contacts.warehouse.addressZh}
+              </p>
+              <CopyAddress text={contacts.warehouse.addressZh} targetId="warehouse-zh" />
+            </div>
+            <div>
+              <h3>{contacts.office.label}</h3>
+              <p>
+                <a href={contacts.office.map} target="_blank" rel="noopener noreferrer">
+                  {contacts.office.address}
+                </a>
+              </p>
+            </div>
           </div>
           <nav aria-label="Разделы сайта">
             <h3>Разделы</h3>
