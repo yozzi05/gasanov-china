@@ -1150,6 +1150,12 @@ html[data-motion="on"] .waybill[data-reveal] {
   gap: 10px;
   margin-top: 28px;
 }
+/* кнопки «Зафиксировать курс»: WhatsApp и Telegram Мухаммада */
+.rate__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 
 /* ── Отзывы ──────────────────────────────────────────────────────────────── */
 .reviews {
@@ -1504,6 +1510,9 @@ html[data-motion="on"] .waybill[data-reveal] {
   .rate__side {
     justify-items: end;
     text-align: right;
+  }
+  .rate__links {
+    justify-content: flex-end;
   }
   .about__grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);

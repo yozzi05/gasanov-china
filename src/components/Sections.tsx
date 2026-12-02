@@ -146,7 +146,7 @@ export function CalcSection() {
 
 // ── 9. Курс юаня ────────────────────────────────────────────────────────────
 export function RateSection() {
-  const { rate, contacts, messages } = site;
+  const { rate, messages } = site;
   return (
     <section className="rate grain" aria-label="Курс юаня">
       <InkEdge color={RED} variant={1} />
@@ -159,14 +159,22 @@ export function RateSection() {
         </div>
         <div className="rate__side">
           <RateValue />
-          <div data-reveal style={d(1)}>
+          <div className="rate__links" data-reveal style={d(1)}>
             <InkButton
-              href={`${contacts.telegram}?text=${encodeURIComponent(messages.rate)}`}
+              href={`${rate.whatsapp}?text=${encodeURIComponent(messages.rate)}`}
               variant="paper"
               external
             >
-              <TelegramIcon className="h-5 w-5" />
+              <WhatsAppIcon className="h-5 w-5" />
               {rate.cta}
+            </InkButton>
+            <InkButton
+              href={`${rate.telegram}?text=${encodeURIComponent(messages.rate)}`}
+              variant="outline"
+              external
+            >
+              <TelegramIcon className="h-5 w-5" />
+              {rate.telegramLabel}
             </InkButton>
           </div>
         </div>
