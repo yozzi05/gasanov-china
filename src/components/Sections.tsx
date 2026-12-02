@@ -13,6 +13,7 @@ import { Calculator } from "./Calculator";
 import { RateValue } from "./Rate";
 import { ReviewsNav } from "./ReviewsNav";
 import { CopyAddress } from "./CopyAddress";
+import { CookieSettingsLink } from "./CookieBanner";
 import { TelegramIcon, WhatsAppIcon } from "./icons";
 
 type ImageName = keyof typeof manifest;
@@ -394,7 +395,9 @@ export function Footer() {
           <p>
             <Link href={footer.policy.href}>{footer.policy.label}</Link>
           </p>
-          <p>{footer.cookies}</p>
+          <p>
+            {footer.cookies} <CookieSettingsLink>{footer.cookieSettings}</CookieSettingsLink>
+          </p>
         </div>
         <p className="footer__dev">
           {footer.developer.label}:{" "}

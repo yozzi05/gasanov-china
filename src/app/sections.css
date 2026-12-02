@@ -1582,6 +1582,10 @@ html[data-motion="on"] .waybill[data-reveal] {
   font-size: 17px;
   line-height: 1.6;
 }
+.legal p a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .route__num i {
   opacity: 0.72;
 }

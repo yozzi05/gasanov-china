@@ -722,6 +722,52 @@ html.has-cursor * {
   }
 }
 
+/* ── Плашка согласия на cookies ──────────────────────────────────────────── */
+.cookie-banner {
+  position: fixed;
+  /* на телефоне - над нижней панелью с мессенджерами */
+  inset: auto 0 calc(var(--bar-h) + 1px + env(safe-area-inset-bottom)) 0; /* +1px - рамка панели */
+  z-index: 50;
+  display: grid;
+  gap: 14px;
+  padding: 18px var(--gutter);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-top: 1px solid rgba(201, 162, 39, 0.55);
+}
+.cookie-banner__text {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cookie-banner__link,
+.footer__cookie-settings {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cookie-banner__link:hover,
+.footer__cookie-settings:hover {
+  color: var(--color-gold);
+}
+.cookie-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footer__cookie-settings {
+  display: inline-block;
+  padding: 8px 0;
+  cursor: pointer;
+}
+@media (min-width: 768px) {
+  .cookie-banner {
+    bottom: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 28px;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+}
+
 /* ── Без движения ────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .preloader,

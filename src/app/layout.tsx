@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Golos_Text, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import { site } from "@/content/site";
 import { BASE_PATH } from "@/lib/basePath";
+import { CookieBanner } from "@/components/CookieBanner";
+import { Metrika } from "@/components/Metrika";
 import "./globals.css";
 import "./sections.css";
 import "./hero-scene.css";
@@ -70,7 +72,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* согласие на cookies и Яндекс Метрика (счётчик - только на g17cargo.ru и после «Принять») */}
+        <CookieBanner />
+        <Metrika />
+      </body>
     </html>
   );
 }
