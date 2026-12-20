@@ -78,7 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        {/* плашка cookies; на запуск Метрики не влияет */}
+        {/* уведомление о cookies; на запуск Метрики не влияет */}
         <CookieBanner />
       </body>
     </html>

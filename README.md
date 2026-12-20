@@ -133,8 +133,8 @@ gh pr merge --squash --delete-branch
   поправьте и `src/lib/metrika.ts`; соответствие проверяет `npm test`. Эти же идентификаторы должны быть заведены
   в кабинете Метрики как цели типа «JavaScript-событие».
 - Счётчик грузится сразу у всех посетителей и на любом адресе, включая localhost и предпросмотры.
-- Плашка cookies (`src/components/CookieBanner.tsx`) запоминает выбор в `localStorage` (`g17-cookie-consent`),
-  но счётчик не включает и не выключает.
+- Уведомление о cookies (`src/components/CookieBanner.tsx`) закрывается кнопкой «Понятно» и запоминает это
+  в `localStorage` (`g17-cookie-notice`). Счётчик оно не включает и не выключает.
 
 ## Предпросмотры и публикация
 
