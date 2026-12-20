@@ -3,7 +3,7 @@ import { Golos_Text, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import { site } from "@/content/site";
 import { BASE_PATH } from "@/lib/basePath";
 import { CookieBanner } from "@/components/CookieBanner";
-import { Metrika } from "@/components/Metrika";
+import { METRIKA_COUNTER, METRIKA_GOALS, METRIKA_NOSCRIPT } from "@/lib/metrika";
 import "./globals.css";
 import "./sections.css";
 import "./hero-scene.css";
@@ -71,12 +71,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `document.documentElement.dataset.motion=matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on"`,
           }}
         />
+        {/* Яндекс Метрика 115223617 и цели на клики по контактам - на всех страницах */}
+        <script type="text/javascript" dangerouslySetInnerHTML={{ __html: METRIKA_COUNTER }} />
+        <noscript dangerouslySetInnerHTML={{ __html: METRIKA_NOSCRIPT }} />
+        <script type="text/javascript" dangerouslySetInnerHTML={{ __html: METRIKA_GOALS }} />
       </head>
       <body>
         {children}
-        {/* согласие на cookies и Яндекс Метрика (счётчик - только на g17cargo.ru и после «Принять») */}
+        {/* плашка cookies; на запуск Метрики не влияет */}
         <CookieBanner />
-        <Metrika />
       </body>
     </html>
   );
