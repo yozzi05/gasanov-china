@@ -104,6 +104,61 @@ export function Why() {
   );
 }
 
+// ── Акция: каждая пятая отгрузка - упаковка бесплатно ───────────────────────
+// Собрана из существующих элементов: красная секция с кляксой-переходом, заголовок
+// раздела, кнопка InkButton. Справа - пять «отметок» отгрузок, пятая выделена.
+export function Promo() {
+  const { promo, messages } = site;
+  const steps = Array.from({ length: promo.steps }, (_, i) => i + 1);
+  return (
+    <section id="promo" className="promo grain" aria-label={promo.label}>
+      <InkEdge color={RED} />
+      <div className="wrap promo__grid">
+        <div>
+          <p className="promo__kicker" data-reveal>
+            {promo.kicker}
+          </p>
+          <h2 className="htitle__text promo__title" data-reveal>
+            {promo.title.map((l, i) => (
+              <span key={i} className="block">
+                {l}{" "}
+              </span>
+            ))}
+          </h2>
+          <p className="promo__text" data-reveal style={d(1)}>
+            {promo.text}
+          </p>
+          <div className="promo__cta" data-reveal style={d(2)}>
+            <InkButton href={whatsappLink(messages.promo)} variant="paper" external>
+              <WhatsAppIcon className="h-5 w-5" />
+              {promo.cta}
+            </InkButton>
+          </div>
+          <p className="promo__note" data-reveal style={d(3)}>
+            {promo.note}
+          </p>
+        </div>
+        <ol className="promo__steps" aria-label={`${promo.steps} отгрузок: на пятой упаковка бесплатно`}>
+          {steps.map((n) => {
+            const free = n === promo.steps;
+            return (
+              <li key={n} className="promo__step" data-free={free} data-reveal style={d(n - 1)}>
+                <span aria-hidden>{n}</span>
+                <span className="sr-only">{free ? `${n}-я отгрузка - упаковка бесплатно` : `${n}-я отгрузка`}</span>
+                {free && (
+                  <span className="promo__badge" aria-hidden>
+                    {promo.badge}
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 // ── 8. Калькулятор ──────────────────────────────────────────────────────────
 export function CalcSection() {
   const { tariffs, calc } = site;

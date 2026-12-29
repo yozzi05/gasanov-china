@@ -4,7 +4,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Route } from "@/components/Route";
 import { Cases } from "@/components/Cases";
-import { About, CalcSection, Final, Footer, RateSection, Reviews, Services, Stats, Why } from "@/components/Sections";
+import { About, CalcSection, Final, Footer, Promo, RateSection, Reviews, Services, Stats, Why } from "@/components/Sections";
 import { MobileBar } from "@/components/MobileBar";
 import { Preloader } from "@/components/Preloader";
 import { LateFx } from "@/components/LateFx";
@@ -67,6 +67,7 @@ export default function Home() {
         <Route />
         <Why />
         <Cases />
+        <Promo />
         <CalcSection />
         <RateSection />
         <About />
