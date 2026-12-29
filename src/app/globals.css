@@ -164,11 +164,15 @@ body {
 }
 
 /* ── Шапка ───────────────────────────────────────────────────────────────── */
+/* sticky вместо fixed: во встроенных браузерах на iPhone (Telegram, соцсети) fixed-шапка
+   при прокрутке съезжает в середину экрана. Отрицательный отступ убирает её из потока,
+   поэтому на вид всё как раньше - шапка лежит поверх первого экрана. */
 .header {
-  position: fixed;
-  inset: 0 0 auto 0;
+  position: sticky;
+  top: 0;
   z-index: 60;
   height: var(--header-h);
+  margin-bottom: calc(-1 * var(--header-h));
   color: var(--color-paper);
 }
 .header__bg {
