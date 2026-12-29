@@ -298,6 +298,9 @@ footer {
 }
 .cases__viewport {
   overflow-x: auto;
+  /* наклонённые карточки чуть выступают за ленту, и без этого она на телефоне
+     ездит ещё и вверх-вниз; листаться должна только вбок */
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
